@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Naveen & Buela - Wedding Invitation</title>
+    <meta name="description" content="Joyfully inviting you to celebrate the wedding of Naveen Vincent & Buela.">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-gold: #D4AF37;
+            --gold-light: #F3E5AB;
+            --cream: #FFFDD0;
+            --white: #FFFFFF;
+            --text-dark: #2C3E50;
+            --text-light: #F8F9FA;
+            --glass-bg: rgba(255, 255, 255, 0.65);
+            --glass-border: rgba(255, 255, 255, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--cream);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+
+        .cursive {
+            font-family: 'Great Vibes', cursive;
+            color: var(--primary-gold);
+        }
+
+        /* Glassmorphism Card Style */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.05);
+            padding: 2rem;
+            margin: 1rem;
+        }
+
+        /* Floating Particles */
+        .particles {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 100;
+        }
+        .particle {
+            position: absolute;
+            background: rgba(212, 175, 55, 0.4);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+        @keyframes float {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: url('https://images.unsplash.com/photo-1519741497674-611481863552?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            /* EDIT HERE: Replace URL with your couple photo */
+        }
+        .hero-overlay {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(to bottom, rgba(255,253,208,0.3), rgba(0,0,0,0.5));
+        }
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            color: var(--white);
+            animation: fadeIn 2s ease-in;
+        }
+        .hero-content p {
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+        .hero-content h1 {
+            font-size: 4.5rem;
+            margin: 1rem 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .btn-gold {
+            display: inline-block;
+            background: var(--primary-gold);
+            color: var(--white);
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+        }
+        .btn-gold:hover {
+            background: #B89600;
+            transform: translateY(-2px);
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.8);
+        }
+
+        /* Music Controls */
+        .music-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 999;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            color: var(--primary-gold);
+            border: 1px solid var(--primary-gold);
+        }
+
+        /* Sections General */
+        section {
+            padding: 5rem 1rem;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .section-title {
+            font-size: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Bible Verse */
+        .verse-section i {
+            font-size: 2rem;
+            color: var(--primary-gold);
+            margin-bottom: 1rem;
+            filter: drop-shadow(0 0 8px rgba(212,175,55,0.6));
+        }
+        .verse-text {
+            font-style: italic;
+            font-size: 1.3rem;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        /* Countdown */
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 2rem;
+        }
+        .time-box {
+            background: var(--white);
+            padding: 15px;
+            border-radius: 10px;
+            min-width: 80px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            border: 1px solid var(--gold-light);
+        }
+        .time-box span {
+            display: block;
+            font-size: 2rem;
+            font-family: 'Playfair Display', serif;
+            color: var(--primary-gold);
+        }
+        .time-box p {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #777;
+        }
+
+        /* Details & Venue */
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+        .detail-item i {
+            font-size: 2rem;
+            color: var(--primary-gold);
+            margin-bottom: 1rem;
+        }
+
+        /* Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        .gallery-grid img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 10px;
+            transition: transform 0.3s;
+        }
+        .gallery-grid img:hover {
+            transform: scale(1.03);
+        }
+
+        /* RSVP Form */
+        .rsvp-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        .rsvp-form input, .rsvp-form select {
+            padding: 12px;
+            border: 1px solid var(--gold-light);
+            border-radius: 8px;
+            background: rgba(255,255,255,0.8);
+            font-family: 'Lato', sans-serif;
+            font-size: 1rem;
+        }
+        .rsvp-form input:focus {
+            outline: none;
+            border-color: var(--primary-gold);
+            box-shadow: 0 0 8px rgba(212,175,55,0.3);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 1rem;
+            background: var(--white);
+            border-top: 1px solid var(--gold-light);
+        }
+        .social-share {
+            margin-top: 1.5rem;
+        }
+        .social-share a {
+            color: var(--primary-gold);
+            font-size: 1.5rem;
+            margin: 0 10px;
+            transition: color 0.3s;
+        }
+        .social-share a:hover {
+            color: var(--text-dark);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Fade-in on scroll class */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media(min-width: 768px) {
+            .details-grid { grid-template-columns: 1fr 1fr; }
+            .hero-content h1 { font-size: 6rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Audio Elements -->
+    <!-- EDIT HERE: Replace with your actual audio links -->
+    <audio id="bg-music" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="church-bells">
+        <source src="https://actions.google.com/sounds/v1/alarms/church_bell_striking.ogg" type="audio/ogg">
+    </audio>
+
+    <!-- Music Toggle -->
+    <div class="music-control" onclick="toggleMusic()" id="music-btn">
+        <i class="fas fa-volume-mute"></i>
+    </div>
+
+    <!-- Floating Particles Container -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <p>Together with our families</p>
+            <p>We joyfully invite you to celebrate our wedding</p>
+            <h1 class="cursive">Beulah & Naveen</h1>
+            <p style="font-size: 1.5rem; font-family: 'Playfair Display', serif; margin-bottom: 2rem;">May 25, 2026</p>
+            <button class="btn-gold" onclick="openInvitation()">
+                <i class="fas fa-envelope-open-text" style="margin-right: 8px;"></i> Open Invitation
+            </button>
+        </div>
+    </section>
+
+    <!-- Bible Verse Section -->
+    <section class="verse-section reveal" id="verse">
+        <div class="glass-card">
+            <i class="fas fa-cross"></i>
+            <p class="verse-text">"Therefore what God has joined together, let no one separate."</p>
+            <p style="margin-top: 10px; font-weight: bold; color: var(--primary-gold);">Mark 10:9</p>
+        </div>
+    </section>
+
+    <!-- Wedding Details & Countdown Section -->
+    <section class="reveal" id="details">
+        <h2 class="section-title cursive">The Big Day</h2>
+        <div class="glass-card">
+            <div class="details-grid">
+                <div class="detail-item">
+                    <i class="far fa-calendar-alt"></i>
+                    <h3>Date</h3>
+                    <p>Monday, May 25, 2026</p>
+                </div>
+                <div class="detail-item">
+                    <i class="far fa-clock"></i>
+                    <h3>Time</h3>
+                    <!-- EDIT HERE: Update with your specific ceremony time -->
+                    <p>10:00 AM Onwards</p> 
+                </div>
+            </div>
+            
+            <div class="countdown" id="countdown">
+                <div class="time-box"><span id="days">00</span><p>Days</p></div>
+                <div class="time-box"><span id="hours">00</span><p>Hours</p></div>
+                <div class="time-box"><span id="minutes">00</span><p>Mins</p></div>
+                <div class="time-box"><span id="seconds">00</span><p>Secs</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Venue Section -->
+    <section class="reveal" id="venue">
+        <h2 class="section-title cursive">Venue</h2>
+        <div class="glass-card">
+            <i class="fas fa-church" style="font-size: 2.5rem; color: var(--primary-gold); margin-bottom: 1rem;"></i>
+            <!-- EDIT HERE: Update with your specific church/venue details -->
+            <h3 style="margin-bottom: 0.5rem;">SRI VALLURI KAAMANNA GARI ASHRAMAM</h3>
+            <p style="margin-bottom: 1.5rem; color: #666;">VALLURU, E.G.DIST.</p>
+            
+            <a href="https://share.google/TEX0ZTAdPNwtfOEmr" target="_blank" class="btn-gold" style="font-size: 0.9rem;">
+                <i class="fas fa-map-marker-alt"></i> Navigate to Venue
+            </a>
+        </div>
+    </section>
+
+
+     <section class="reveal" id="details">
+        <h2 class="section-title cursive">Reception</h2>
+        <div class="glass-card">
+            <div class="details-grid">
+                <div class="detail-item">
+                    <i class="far fa-calendar-alt"></i>
+                    <h3>Date</h3>
+                    <p>Monday, May 26, 2026</p>
+                </div>
+                <div class="detail-item">
+                    <i class="far fa-clock"></i>
+                    <h3>Time</h3>
+                    <!-- EDIT HERE: Update with your specific ceremony time -->
+                    <p>10:00 AM Onwards</p> 
+                </div>
+            </div>
+            
+          
+        </div>
+    </section>
+
+     <section class="reveal" id="venue">
+        <h2 class="section-title cursive">Venue</h2>
+        <div class="glass-card">
+            <i class="fas fa-church" style="font-size: 2.5rem; color: var(--primary-gold); margin-bottom: 1rem;"></i>
+            <!-- EDIT HERE: Update with your specific church/venue details -->
+            <h3 style="margin-bottom: 0.5rem;">Raythu community hall</h3>
+            <p style="margin-bottom: 1.5rem; color: #666;">Kodamanchili, W.G.DIST.</p>
+            
+            <a href="https://share.google/IcKm05ZqLASt6TwL6" target="_blank" class="btn-gold" style="font-size: 0.9rem;">
+                <i class="fas fa-map-marker-alt"></i> Navigate to Venue
+            </a>
+        </div>
+    </section>
+
+
+    <!-- Couple Story Section -->
+    <section class="reveal" id="story">
+        <h2 class="section-title cursive">Our Story</h2>
+        <div class="glass-card" style="text-align: left;">
+            <p style="line-height: 1.8; color: #555; text-align: center;">
+                Every love story is beautiful, but ours is our favorite. From our first meeting to the moment we said "Yes", God has guided our path. We can't wait to share the beginning of our forever with you.
+            </p>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="reveal" id="gallery">
+        <h2 class="section-title cursive">Memories</h2>
+        <div class="gallery-grid">
+            <!-- EDIT HERE: Replace image sources with your pre-wedding photos -->
+            <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=600&q=80" alt="Couple 1">
+            <img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=600&q=80" alt="Couple 2">
+            <img src="https://images.unsplash.com/photo-1544078755-9a80b7d30fba?auto=format&fit=crop&w=600&q=80" alt="Couple 3">
+            <img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=600&q=80" alt="Couple 4">
+        </div>
+    </section>
+
+
+
+    <!-- Footer -->
+    <footer>
+        <h2 class="cursive" style="font-size: 2.5rem; margin-bottom: 1rem;">Thank You</h2>
+        <!-- EDIT HERE: Update family names as preferred -->
+        <p>With love, The Rani & Vincent Families</p>
+        
+        <div class="social-share">
+            <p style="font-size: 0.9rem; margin-bottom: 10px; color: #888;">Share our invitation:</p>
+            <a href="https://wa.me/?text=You%20are%20invited%20to%20the%20wedding%20of%20Naveen%20%26%20Buela!%20Join%20us%20on%20May%2025,%202026." target="_blank"><i class="fab fa-whatsapp"></i></a>
+            <a href="#"><i class="fas fa-link"></i></a>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Open Invitation Logic (Scroll & Audio)
+        function openInvitation() {
+            // Play bells
+            const bells = document.getElementById('church-bells');
+            bells.volume = 0.5;
+            bells.play().catch(e => console.log("Audio play failed:", e));
+            
+            // Start background music
+            const bgMusic = document.getElementById('bg-music');
+            bgMusic.volume = 0.3;
+            bgMusic.play().catch(e => console.log("Audio play failed:", e));
+            
+            // Update music icon
+            const musicBtn = document.getElementById('music-btn');
+            musicBtn.innerHTML = '<i class="fas fa-volume-up"></i>';
+            isPlaying = true;
+
+            // Scroll to verse
+            document.getElementById('verse').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Music Toggle Logic
+        let isPlaying = false;
+        function toggleMusic() {
+            const bgMusic = document.getElementById('bg-music');
+            const musicBtn = document.getElementById('music-btn');
+            
+            if (isPlaying) {
+                bgMusic.pause();
+                musicBtn.innerHTML = '<i class="fas fa-volume-mute"></i>';
+            } else {
+                bgMusic.play();
+                musicBtn.innerHTML = '<i class="fas fa-volume-up"></i>';
+            }
+            isPlaying = !isPlaying;
+        }
+
+        // Countdown Timer targeting May 25, 2026
+        const weddingDate = new Date("May 25, 2026 10:00:00").getTime();
+
+        const timer = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = weddingDate - now;
+
+            if (distance < 0) {
+                clearInterval(timer);
+                document.getElementById("countdown").innerHTML = "<h3 class='cursive'>Happily Ever After!</h3>";
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = days.toString().padStart(2, '0');
+            document.getElementById("hours").innerText = hours.toString().padStart(2, '0');
+            document.getElementById("minutes").innerText = minutes.toString().padStart(2, '0');
+            document.getElementById("seconds").innerText = seconds.toString().padStart(2, '0');
+        }, 1000);
+
+        // Scroll Animation Observer
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        reveal(); // Trigger on load
+
+        // Generate Floating Particles
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 20; i++) {
+            let particle = document.createElement('div');
+            particle.className = 'particle';
+            // Random size, position, and delay
+            let size = Math.random() * 8 + 4;
+            particle.style.width = size + 'px';
+            particle.style.height = size + 'px';
+            particle.style.left = Math.random() * 100 + 'vw';
+            particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            particle.style.animationDelay = (Math.random() * 10) + 's';
+            particlesContainer.appendChild(particle);
+        }
+    </script>
+</body>
+</html>
